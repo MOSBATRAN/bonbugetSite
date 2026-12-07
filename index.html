@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BonBuget – Scanează bonul. Vezi unde se duc banii.</title>
+<meta name="description" content="BonBuget citește bonurile fiscale cu AI, le împarte pe categorii și îți arată cât ți-a rămas din buget.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#276F6B;--deep:#1b4f4c;--mint:#D8FFF1;--ink:#14201e;--muted:#54635f;--copper:#B8783D;
+--font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+--ph:clamp(400px,calc(100dvh - 120px),840px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);color:var(--ink);line-height:1.5;overflow-x:hidden;min-height:560px;height:100dvh;display:grid;grid-template-rows:auto 1fr auto;position:relative;background:linear-gradient(135deg,#F9FBFB 0%,#DCEEF1 55%,#c4ebe0 100%)}
+body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(70px);z-index:-1;pointer-events:none}
+body::before{width:520px;height:520px;right:-120px;top:-100px;background:#9fe3d1;opacity:.55}
+body::after{width:420px;height:420px;left:-140px;bottom:-140px;background:#f3d9b8;opacity:.6}
+a{color:inherit;text-decoration:none}
+header{display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,48px);height:60px}
+.brand{font-weight:800;font-size:1.2rem;color:var(--deep);display:flex;align-items:center;gap:9px}
+.brand i{width:28px;height:28px;border-radius:9px;background:var(--teal);display:grid;place-items:center;color:#fff;font-style:normal;font-size:.95rem}
+.btn{display:inline-flex;align-items:center;gap:9px;font:800 1rem var(--font);padding:14px 30px;border-radius:99px;background:var(--teal);color:#fff;box-shadow:0 14px 28px -12px rgba(39,111,107,.8);transition:.2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);background:var(--deep)}
+.btn svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+header .btn{padding:10px 22px;font-size:.9rem}
+main{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,6vw,96px);align-items:center;padding:0 clamp(16px,4vw,48px);min-height:0;max-width:1180px;width:100%;margin:0 auto}
+.eyebrow{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);background:var(--mint);padding:5px 12px;border-radius:99px}
+h1{font-size:clamp(2.2rem,4.6vw,4.2rem);font-weight:800;letter-spacing:-.03em;line-height:1.03;margin:14px 0}
+h1 em{font-style:normal;color:var(--teal);display:block}
+.lead{color:var(--muted);font-size:1.1rem;max-width:44ch}
+.row{margin:22px 0 26px}
+.stitle{font-size:.76rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+.steps{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;counter-reset:s;max-width:520px}
+.steps li{counter-increment:s;display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.72);border:1px solid #fff;border-radius:16px;padding:11px 13px;font-size:.82rem;line-height:1.35;color:var(--muted)}
+.steps li::before{content:counter(s);flex:0 0 22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.75rem}
+.steps b{color:var(--ink)}
+.note{font-size:.76rem;color:var(--muted);margin-top:10px;max-width:520px}
+/* phone */
+.stage{display:grid;justify-items:center}
+.phone{position:relative;height:var(--ph);width:calc((var(--ph) - 12px)*700/1473 + 12px);padding:6px;border-radius:42px;background:#111;box-shadow:0 50px 80px -30px rgba(27,79,76,.75),0 0 0 2px #2b2b2b,inset 0 0 0 2px #333}
+.phone::before{content:"";position:absolute;top:14px;left:50%;width:26%;height:14px;margin-left:-13%;background:#000;border-radius:99px;z-index:6}
+.screen{position:relative;overflow:hidden;border-radius:36px;height:100%;background:#dcecef;cursor:pointer}
+.play{position:absolute;inset:0;z-index:5;border:0;cursor:pointer;display:grid;place-content:center;justify-items:center;gap:12px;background:rgba(15,31,30,.4);color:#fff;font:800 .95rem var(--font);opacity:0;pointer-events:none;transition:opacity .3s}
+.screen.off .play{opacity:1;pointer-events:auto}
+.play .circle{width:78px;height:78px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 14px 34px -8px rgba(0,0,0,.55)}
+.play svg{width:32px;fill:var(--teal);margin-left:5px}
+.pz{position:absolute;top:34px;right:14px;z-index:5;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.5);cursor:pointer;display:grid;place-items:center}
+.screen.off .pz{display:none}
+.toggle{display:none}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 clamp(16px,4vw,48px);height:38px;align-items:center;color:var(--muted);font-size:.8rem}
+footer nav{display:flex;gap:16px}
+
+/* ===== animated app (360x758 design space, scaled to fit) ===== */
+.app{position:absolute;left:0;top:0;width:360px;height:758px;transform-origin:0 0;overflow:hidden;font-family:var(--font);color:#14201e;line-height:1.3;user-select:none}
+.app *{box-sizing:border-box}
+.bg{position:absolute;inset:0;background:radial-gradient(300px 220px at 85% 12%,#fff8,transparent 70%),radial-gradient(320px 260px at 0% 45%,#bff0e4aa,transparent 70%),linear-gradient(170deg,#eaf3f7,#d4eee9 45%,#d9e6f2)}
+.status{position:absolute;top:12px;left:22px;right:22px;display:flex;justify-content:space-between;font-size:11px;font-weight:700;z-index:2}
+.bat{width:20px;height:10px;border:1.5px solid #14201e;border-radius:3px;position:relative;margin-top:2px}.bat::after{content:"";position:absolute;inset:1.5px;right:5px;background:#14201e;border-radius:1px}
+.sc{position:absolute;left:14px;right:14px;top:36px;bottom:76px;opacity:0;pointer-events:none}
+.ttl{text-align:center;font-weight:800;font-size:19px;margin:8px 0 14px}
+.card{background:rgba(255,255,255,.74);border:1px solid rgba(255,255,255,.95);border-radius:20px;box-shadow:0 12px 26px -18px rgba(27,79,76,.55)}
+.hd{padding:9px 0;text-align:center;font-weight:800;font-size:14px;background:#cfdcdc;border-radius:20px 20px 0 0}
+.nav{position:absolute;left:0;right:0;bottom:0;height:70px;background:#f1eef8;display:grid;grid-template-columns:repeat(5,1fr);z-index:3}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;font-weight:700;color:#33403d}
+.tab b{width:36px;height:36px;border-radius:50%;background:#e6e6e9;display:grid;place-items:center;color:#3a3a3d;transition:background .3s,color .3s,transform .3s}
+.tab svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tab.on b{background:var(--c);color:#fff;transform:scale(1.12)}
+.rip{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(39,111,107,.35);border:2px solid rgba(39,111,107,.6);opacity:0;z-index:7;pointer-events:none}
+/* scan */
+.scanbox{height:250px;padding:14px;text-align:center;position:relative}
+.frame{position:relative;width:210px;height:158px;margin:0 auto}
+.frame i{position:absolute;width:34px;height:34px;border:4px solid #1f3a6e}
+.frame i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-radius:14px 0 0 0}.frame i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-radius:0 14px 0 0}
+.frame i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 14px}.frame i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 14px 0}
+.paper{position:absolute;left:50%;top:14px;width:84px;height:130px;margin-left:-42px;background:#fff;border-radius:6px 6px 0 0;box-shadow:0 8px 18px -8px rgba(0,0,0,.35);clip-path:polygon(0 0,100% 0,100% 94%,90% 100%,80% 94%,70% 100%,60% 94%,50% 100%,40% 94%,30% 100%,20% 94%,10% 100%,0 94%);padding:12px 9px}
+.paper u{display:block;height:4px;border-radius:2px;background:#cfd8d6;margin-bottom:8px;text-decoration:none}.paper u:nth-child(2){width:70%}.paper u:nth-child(4){width:55%}.paper u:nth-child(6){width:80%}
+.paper s{position:absolute;left:9px;right:9px;bottom:16px;height:16px;background:repeating-linear-gradient(90deg,#27413f 0 2px,transparent 2px 4px,#27413f 4px 5px,transparent 5px 8px)}
+.laser{position:absolute;left:-6px;right:-6px;height:3px;background:#2c9a92;box-shadow:0 0 14px 4px rgba(44,154,146,.6);border-radius:3px;opacity:0}
+.hint{font-size:12.5px;font-weight:600;margin-top:6px}
+.bar{height:11px;border-radius:9px;background:#e3e3e3;margin:10px 4px 4px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--teal);border-radius:9px}
+.cnt{font-size:11px;color:#4b5552}
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.act{height:72px;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:10px;font-weight:800;color:#fff;text-align:center;line-height:1.15}
+.act b{width:30px;height:30px;border-radius:50%;background:var(--d);display:grid;place-items:center;box-shadow:0 3px 8px -3px rgba(0,0,0,.35)}.act svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.logrow{display:flex;justify-content:space-between;padding:8px 16px;font-size:12px;border-top:1px solid #0001}.logrow em{font-style:normal;color:#d9902f;font-weight:800}.logrow span:last-child{font-size:10.5px;color:#555}
+.modal{position:absolute;inset:0;z-index:6;background:rgba(240,246,246,.55);display:grid;place-items:center;opacity:0;pointer-events:none}
+.mbox{width:150px;height:150px;border-radius:26px;background:rgba(255,255,255,.92);box-shadow:0 20px 40px -20px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.mbox b{font-size:13px}.mbox small{font-size:10.5px;color:#c23030;font-weight:600}
+.ring{position:relative;width:70px;height:70px;margin-bottom:8px}.ring>svg{position:absolute;left:0;top:0;width:70px;height:70px;transform-origin:35px 35px}.ring .ic{position:absolute;left:0;top:0;width:70px;height:70px;display:flex;align-items:center;justify-content:center}.ring .ic svg{width:26px;height:26px;display:block}
+/* result */
+.rhead{display:flex;align-items:center;gap:10px;padding:14px 16px}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;flex:none}
+.rhead div{flex:1}.rhead b{font-size:14px;display:block}.rhead small{font-size:11px;color:#59635f}.rhead strong{font-size:16px;color:var(--teal)}
+.it{display:flex;align-items:center;gap:8px;padding:11px 16px;border-top:1px solid #0001;font-size:13px}
+.it span:first-child{flex:1}.chip{font-size:10.5px;font-weight:800;color:#fff;padding:3px 9px;border-radius:99px}.it b{width:52px;text-align:right}
+.okp{display:inline-block;margin:12px 0 0;padding:6px 12px;border-radius:99px;background:#dff5e6;color:#1f7a3c;font-size:11.5px;font-weight:800}
+.big{display:block;margin:14px auto 0;width:100%;height:46px;border-radius:99px;background:var(--teal);color:#fff;font:800 14px var(--font);text-align:center;line-height:46px}
+/* home */
+.msg{padding:12px 16px;font-size:12.5px;display:flex;gap:10px;align-items:center}.msg b{flex:none;width:30px;height:30px;border-radius:9px;background:#fff3c4;display:grid;place-items:center}
+.hero{height:128px;margin-top:10px;border-radius:24px;background:linear-gradient(140deg,#a8e6dc,#d9f2ec);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid #fff9;position:relative;overflow:hidden}
+.hero small{font-size:13px;color:#33403d}.hero strong{font-size:38px;color:var(--teal);letter-spacing:-.02em;font-weight:800}
+.vs{display:flex;justify-content:space-around;align-items:center;padding:12px 8px;margin-top:10px}.vs div{text-align:center;font-size:11.5px;font-weight:700}.vs b{display:block;font-size:20px}
+.up{color:#1f6f66}.dn{color:#b3261e}
+.toast{position:absolute;left:50%;top:4px;z-index:2;transform:translateX(-50%);background:#14201e;color:#fff;font-size:11.5px;font-weight:700;padding:8px 14px;border-radius:99px;white-space:nowrap;opacity:0}
+.tbl{margin-top:12px}.tr{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;padding:9px 14px;font-size:11px;border-top:1px solid #0001}.tr span:nth-child(n+2){text-align:right}.th{font-weight:700;color:#475}
+/* stats / history */
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;margin-bottom:10px;border-radius:26px}
+.tabs span{font-size:9.5px;font-weight:700;text-align:center;padding:10px 0;border-radius:22px}.tabs .a{background:#2f7d78;color:#fff}
+.tot{text-align:center;font-size:34px;font-weight:800;margin:4px 0 8px}.tot small{font-size:13px}
+.bars div{position:relative;height:30px;margin:0 0 7px;border-radius:9px;width:0}.bars{margin-right:0}
+.brow{display:flex;align-items:center;gap:8px;margin-bottom:7px}.brow .tr2{flex:1}.brow .tr2 div{height:30px;border-radius:9px;color:#fff;font-size:11px;font-weight:800;padding:7px 9px;white-space:nowrap;width:0;overflow:hidden}.brow span{font-size:11px;font-weight:800;width:62px;text-align:right}
+.chart{margin-top:8px;padding:10px 12px 8px}.chart b{display:block;text-align:center;font-size:13px;margin-bottom:2px}
+.li{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:8px;border-radius:20px}
+.li div{flex:1}.li b{display:block;font-size:13.5px}.li small{font-size:10.5px;color:#59635f}.li strong{font-size:13px;color:var(--teal);display:block;text-align:right}
+.li .go{display:inline-block;font-size:10px;font-weight:800;color:#fff;background:#2f7d78;border-radius:99px;padding:4px 11px;margin-top:3px}
+.li .del{display:inline-block;width:20px;height:20px;border-radius:50%;background:#c62828;vertical-align:middle;margin-left:5px}
+@media(min-width:861px) and (max-height:760px){.lead{display:none}h1{font-size:clamp(1.9rem,3.6vw,3rem)}.row{margin:16px 0 18px}}
+@media(max-width:860px){
+ :root{--ph:clamp(330px,calc(100dvh - 290px),680px)}
+ main{grid-template-columns:1fr;align-content:center;gap:0;justify-items:center;text-align:center}
+ .eyebrow,.lead,header .btn{display:none}
+ h1{font-size:1.7rem;margin:0 0 12px}h1 em{display:inline}
+ .row{margin:0 0 12px}.btn{padding:12px 26px;font-size:.95rem}
+ .left{display:contents}.left>div:first-child{order:1;width:100%}.toggle{order:2}.stage,.stitle,.steps,.note{order:3}
+ .toggle{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:99px;padding:4px;margin-bottom:12px;width:min(260px,100%);box-shadow:0 8px 20px -14px rgba(27,79,76,.6)}
+ .toggle button{border:0;background:none;font:700 .88rem var(--font);color:var(--muted);padding:9px;border-radius:99px;cursor:pointer}
+ .toggle button.on{background:var(--teal);color:#fff}
+ .steps{grid-template-columns:1fr;width:min(360px,100%);text-align:left}.stitle,.note{text-align:left;width:min(360px,100%)}.note{margin-top:10px}
+ [data-view=demo] :is(.stitle,.steps,.note),[data-view=install] .stage{display:none}
+}
+@media(max-width:860px) and (max-height:720px){h1{font-size:1.35rem;margin-bottom:8px}[data-view=install] h1{display:none}}
+</style>
+</head>
+<body data-view="demo">
+<header><a class="brand" href="#"><i>B</i>BonBuget</a><a class="btn" data-store href="#"><span data-label>Descarcă</span></a></header>
+
+<main>
+  <div class="left">
+    <div>
+      <span class="eyebrow">Aplicație pentru bugetul familiei</span>
+      <h1>Scanează bonul. <em>Vezi unde se duc banii.</em></h1>
+      <p class="lead">BonBuget citește bonurile fiscale, pune fiecare produs pe categorie și îți arată cât ți-a mai rămas luna asta.</p>
+      <div class="row"><a class="btn" data-store href="#"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span data-label>Descarcă</span></a></div>
+    </div>
+    <div class="toggle"><button id="tDemo" class="on">Demo</button><button id="tIns">Instalare</button></div>
+    <p class="stitle">Cum instalezi aplicația (Android, fără Google Play)</p>
+    <ol class="steps">
+      <li><span><b>Descarcă</b> fișierul APK apăsând butonul.</span></li>
+      <li><span><b>Deschide-l</b> din notificare sau din folderul Descărcări.</span></li>
+      <li><span><b>Permite</b> instalarea din această sursă, când telefonul te întreabă.</span></li>
+      <li><span>Apasă <b>Instalează</b>, apoi <b>Deschide</b>.</span></li>
+    </ol>
+    <p class="note">Dacă Play Protect avertizează: „Mai multe detalii” › „Instalează oricum”.</p>
+  </div>
+
+  <div class="stage">
+    <div class="phone">
+      <div class="screen" id="screen" aria-label="Animație care arată cum funcționează BonBuget">
+        <div class="app" id="app">
+          <div class="bg"></div>
+          <div class="status"><span>9:41</span><span class="bat"></span></div>
+
+          <!-- 0: scan -->
+          <section class="sc" id="s0">
+            <div class="ttl">Scanează</div>
+            <div class="card scanbox">
+              <div class="frame"><i></i><i></i><i></i><i></i>
+                <div class="paper" id="paper"><u></u><u></u><u></u><u></u><u></u><u></u><s></s></div>
+                <div class="laser" id="laser"></div></div>
+              <div class="hint">Apasă pentru a scana un bon fiscal.</div>
+              <div class="bar"><i id="pbar"></i></div><div class="cnt" id="cnt">0/30 bonuri scanate azi</div>
+            </div>
+            <div class="acts">
+              <div class="act" style="background:#8fb8ec;--d:#3f7fd6"><b><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></b>Adaugă Alte plăți</div>
+              <div class="act" style="background:#8fbab4;--d:#276F6B"><b><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.4c-.4-1-1.4-1.5-2.8-1.5-1.6 0-2.7.8-2.7 2 0 2.6 5.6 1.3 5.6 4 0 1.200-1.200 2-2.900 2-1.400 0-2.500-.5-3-1.600M12 5.800v2.100M12 16.100v2.100"/></svg></b>Adaugă Economii</div>
+              <div class="act" style="background:#e5b878;--d:#d9902f"><b><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></svg></b>Adaugă Venituri</div>
+              <div class="act" style="background:#b79be6;--d:#7a4fc8"><b><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 10h10.2L20 7H6.4"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg></b>Adaugă cumpărături</div>
+            </div>
+            <div class="card"><div class="hd">Istoric activitate</div>
+              <div class="logrow"><span>Automat a adăugat <em>Venituri</em></span><span>01.12 03:00</span></div>
+              <div class="logrow"><span>Automat a adăugat <em>Venituri</em></span><span>01.11 03:00</span></div>
+              <div class="logrow"><span>Automat a adăugat <em>Venituri</em></span><span>01.10 04:00</span></div></div>
+          </section>
+
+          <!-- 1: result -->
+          <section class="sc" id="s1">
+            <div class="ttl">Bon citit</div>
+            <div class="card">
+              <div class="rhead"><span class="av" style="background:#4aa56b">M</span><div><b>Market Verde</b><small>30 august 2026</small></div><strong>14,23 RON</strong></div>
+              <div class="it" id="i0"><span>Iaurt natural</span><span class="chip" style="background:#6fbf73">Alimente</span><b>4,99</b></div>
+              <div class="it" id="i1"><span>Apă minerală</span><span class="chip" style="background:#4db8ee">Băuturi</span><b>3,49</b></div>
+              <div class="it" id="i2"><span>Săpun lichid</span><span class="chip" style="background:#ec6f9c">Îngrijire</span><b>5,75</b></div>
+            </div>
+            <div style="text-align:center"><span class="okp" id="ok">✓ Total verificat: suma se potrivește</span></div>
+            <div class="big" id="save">Salvează bonul</div>
+          </section>
+
+          <!-- 2: home -->
+          <section class="sc" id="s2">
+            <div class="ttl">Acasă</div>
+            <div class="card msg"><b>💡</b><span>Scanează-ți bonurile regulat pentru a-ți urmări cheltuielile mai bine.</span></div>
+            <div class="hero"><small>Rămas luna aceasta</small><strong id="rem">1.558 RON</strong></div>
+            <div class="toast" id="toast">+ Market Verde · −14,23 RON</div>
+            <div class="card vs"><div class="up">↑<b id="inc">2.400 RON</b>Venituri</div><div style="font-size:11px;color:#667">VS</div><div class="dn">↓<b id="exp">842 RON</b>Cheltuieli</div></div>
+            <div class="card tbl"><div class="hd">Rezumat lunar</div>
+              <div class="tr th"><span>Luna</span><span>Venituri</span><span>Cheltuieli</span><span>Rămas</span></div>
+              <div class="tr"><span>Decembrie 2026</span><span class="up">2.400</span><span class="dn" id="dexp">842</span><span class="up" id="drem"><b>1.558</b></span></div>
+              <div class="tr"><span>Noiembrie 2026</span><span class="up">2.400</span><span class="dn">1.912</span><span class="up"><b>488</b></span></div>
+              <div class="tr"><span>Octombrie 2026</span><span class="up">2.400</span><span class="dn">2.236</span><span class="up"><b>164</b></span></div></div>
+          </section>
+
+          <!-- 3: stats -->
+          <section class="sc" id="s3">
+            <div class="ttl">Statistici</div>
+            <div class="card tabs"><span class="a">Cumpărături</span><span>Alte plăți</span><span>Economii</span><span>Venituri</span></div>
+            <div class="tot"><span id="tot">0,00</span> <small>RON</small></div>
+            <div id="brs"></div>
+            <div class="card chart"><b>Cheltuieli în timp</b>
+              <svg viewBox="0 0 300 96" width="100%"><g stroke="#0001"><path d="M0 12H300M0 40H300M0 68H300"/></g>
+                <path id="area" d="M0 84C40 82 70 74 100 70C140 64 170 22 210 20C250 18 270 62 300 82V90H0Z" fill="#2f7d78" opacity="0"/>
+                <path id="line" d="M0 84C40 82 70 74 100 70C140 64 170 22 210 20C250 18 270 62 300 82" fill="none" stroke="#2f7d78" stroke-width="3" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div>
+          </section>
+
+          <!-- 4: history -->
+          <section class="sc" id="s4">
+            <div class="ttl">Istoric</div>
+            <div class="card tabs"><span class="a">Cumpărături</span><span>Alte plăți</span><span>Economii</span><span>Venituri</span></div>
+            <div style="font-size:12px;margin:0 4px 8px;color:#444">Total cumpărături: <b id="tc">59</b></div>
+            <div class="card li" id="h0" style="outline:2px solid #2f7d78"><span class="av" style="background:#4aa56b">M</span><div><b>Market Verde</b><small>30 august 2026</small></div><div><strong>14,23 RON</strong><span class="go">Vezi</span><span class="del"></span></div></div>
+            <div class="card li" id="h1"><span class="av" style="background:#e07b4c">F</span><div><b>Fresh Market</b><small>28 august 2026</small></div><div><strong>136,36 RON</strong><span class="go">Vezi</span><span class="del"></span></div></div>
+            <div class="card li" id="h2"><span class="av" style="background:#5a8fe0">D</span><div><b>Drogherie Plus</b><small>27 august 2026</small></div><div><strong>6,45 RON</strong><span class="go">Vezi</span><span class="del"></span></div></div>
+            <div class="card li" id="h3"><span class="av" style="background:#9a7be0">P</span><div><b>Piața de legume</b><small>26 august 2026</small></div><div><strong>40,00 RON</strong><span class="del"></span></div></div>
+            <div class="card li" id="h4"><span class="av" style="background:#d6a23a">C</span><div><b>Cafea și ceai</b><small>25 august 2026</small></div><div><strong>15,00 RON</strong><span class="del"></span></div></div>
+          </section>
+
+          <div class="modal" id="modal"><div class="mbox"><div class="ring"><svg viewBox="0 0 70 70" id="rsv"><circle cx="35" cy="35" r="31" fill="none" stroke="#276F6B" stroke-width="4" stroke-linecap="round" stroke-dasharray="130 70"/></svg>
+            <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#276F6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg></div></div>
+            <b>Se citește bonul...</b><small>Nu închide aplicația.</small></div></div>
+
+          <div class="nav" id="anav">
+            <div class="tab" style="--c:#4fcbd6"><b><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></b>Acasă</div>
+            <div class="tab" style="--c:#6fcf7e"><b><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></svg></b>Scanează</div>
+            <div class="tab" style="--c:#4f93ef"><b><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9"/></svg></b>Statistici</div>
+            <div class="tab" style="--c:#7f84dc"><b><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg></b>Istoric</div>
+            <div class="tab" style="--c:#ff8f6e"><b><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></b>Setări</div>
+          </div>
+          <div class="rip" id="rip"></div>
+        </div>
+        <button class="pz" id="pz" aria-label="Pauză"><svg width="14" height="14" viewBox="0 0 14 14" fill="#fff"><rect x="2" y="1" width="3.6" height="12" rx="1"/><rect x="8.4" y="1" width="3.6" height="12" rx="1"/></svg></button>
+        <button class="play" id="play" aria-label="Continuă animația"><span class="circle"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><span>Continuă</span></button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer><span><b>BonBuget</b> © <span id="yr">2026</span></span>
+<nav><a href="#" data-legal="privacy">Confidențialitate</a><a href="#" data-legal="terms">Termeni</a><a id="contact" href="#">Contact</a></nav></footer>
+
+<script>
+/* ===== CONFIG — editează doar aici ===== */
+const CONFIG = {
+  DOWNLOAD_URL: "",     // linkul către fișierul APK (ex: "bonbuget.apk" din același repo, sau un link GitHub Releases)
+  CONTACT_EMAIL: "",    // emailul de contact
+  PRIVACY_URL: "", TERMS_URL: ""
+};
+document.querySelectorAll("[data-store]").forEach(b=>{
+  if(CONFIG.DOWNLOAD_URL){b.href=CONFIG.DOWNLOAD_URL;b.setAttribute("download","")}
+  else b.addEventListener("click",e=>e.preventDefault());
+});
+const c=document.getElementById("contact");CONFIG.CONTACT_EMAIL?c.href="mailto:"+CONFIG.CONTACT_EMAIL:c.style.display="none";
+document.querySelectorAll("[data-legal]").forEach(a=>{const u=a.dataset.legal==="privacy"?CONFIG.PRIVACY_URL:CONFIG.TERMS_URL;u?a.href=u:a.style.display="none"});
+document.getElementById("yr").textContent=new Date().getFullYear();
+const setView=v=>{document.body.dataset.view=v;tDemo.classList.toggle("on",v==="demo");tIns.classList.toggle("on",v==="install")};
+tDemo.onclick=()=>setView("demo");tIns.onclick=()=>setView("install");
+
+/* ===== animația aplicației (desenată din cod, pe o axă de timp pe care o poți pune pe pauză) ===== */
+const $=id=>document.getElementById(id),D=20,S=[0,5,9,12.5,16.5,20];
+const sc=[0,1,2,3,4].map(i=>$("s"+i)),tabs=[...document.querySelectorAll("#anav .tab")];
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(t,a,b)=>clamp((t-a)/(b-a)),ease=p=>1-Math.pow(1-p,3);
+const fm=(n,d=0)=>{const [i,f]=Math.abs(n).toFixed(d).split(".");return i.replace(/\B(?=(\d{3})+(?!\d))/g,".")+(f?","+f:"")};
+const cats=[["Alimente",58,496.60,"#7ec882"],["Îngrijire",13,112.45,"#f27fa9"],["Băuturi",12,98.10,"#5cc4f5"],["Casă",10,87.30,"#b3a09a"],["Copii",7,61.78,"#f2cf5c"]];
+$("brs").innerHTML=cats.map((c,i)=>`<div class="brow"><div class="tr2"><div id="b${i}" style="background:${c[3]}">${c[0]} · ${c[1]}%</div></div><span id="bv${i}">0</span></div>`).join("");
+const rip=$("rip"),RIP=[[.5,180,150],[7.9,180,598],[8.5,36,708],[12,180,708],[16,252,708]];
+let activeTab=-1;
+function render(t){
+  sc.forEach((el,i)=>{const o=clamp((t-S[i])/.35)*clamp((S[i+1]-t)/.35);el.style.opacity=o;el.style.transform=`translateY(${(1-o)*10}px)`});
+  const tb=t<9?1:t<12.5?0:t<16.5?2:3;
+  if(tb!==activeTab){activeTab=tb;tabs.forEach((x,i)=>x.classList.toggle("on",i===tb))}
+  let r=0;for(const [a,x,y] of RIP){const p=(t-a)/.55;if(p>=0&&p<=1){rip.style.left=x+"px";rip.style.top=y+"px";rip.style.opacity=1-p;rip.style.transform=`scale(${.5+p*1.1})`;r=1}}
+  if(!r)rip.style.opacity=0;
+  /* scan */
+  const pa=ease(seg(t,.2,1.1));$("paper").style.opacity=pa;$("paper").style.transform=`translateY(${(1-pa)*34}px)`;
+  const ls=seg(t,1.3,3);$("laser").style.opacity=ls>0&&ls<1?1:0;$("laser").style.top=(8+ls*140)+"px";
+  const m=seg(t,3,3.3)-seg(t,4.7,5);$("modal").style.opacity=m;$("rsv").style.transform=`rotate(${t*420}deg)`;
+  const sd=t>4.6;$("cnt").textContent=(sd?1:0)+"/30 bonuri scanate azi";$("pbar").style.width=(sd?3.3:0)+"%";
+  /* result */
+  for(let i=0;i<3;i++){const p=ease(seg(t,5.5+i*.5,6+i*.5));const e=$("i"+i);e.style.opacity=p;e.style.transform=`translateX(${(1-p)*24}px)`}
+  $("ok").style.opacity=seg(t,7,7.4);
+  const pr=t>7.95&&t<8.25;$("save").style.transform=pr?"scale(.96)":"none";
+  $("save").textContent=t>8.2?"✓ Salvat în Istoric":"Salvează bonul";$("save").style.background=t>8.2?"#2c9a5a":"";
+  /* home */
+  const hp=ease(seg(t,9.7,11)),spent=842+14.23*hp,left=2400-spent;
+  $("rem").textContent=fm(left)+" RON";$("exp").textContent=fm(spent)+" RON";$("dexp").textContent=fm(spent);$("drem").innerHTML="<b>"+fm(left)+"</b>";
+  $("toast").style.opacity=seg(t,9.5,9.8)-seg(t,11.6,12);
+  /* stats */
+  $("tot").textContent=fm(856.23*ease(seg(t,13,14.6)),2);
+  cats.forEach((c,i)=>{const p=ease(seg(t,13.1+i*.25,13.9+i*.25));$("b"+i).style.width=((34+66*c[1]/58)*p)+"%";$("bv"+i).textContent=fm(c[2]*p,2)});
+  $("line").style.strokeDashoffset=1-ease(seg(t,13.8,16));$("area").style.opacity=.18*seg(t,15,16);
+  /* history */
+  for(let i=0;i<5;i++){const p=ease(seg(t,16.9+i*.25,17.4+i*.25));const e=$("h"+i);e.style.opacity=p;e.style.transform=`translateY(${(1-p)*(i?14:-26)}px)`}
+  $("tc").textContent=t>17.3?60:59;
+}
+/* scalare la dimensiunea telefonului */
+const screen=$("screen"),app=$("app");
+const fit=()=>{app.style.transform=`scale(${screen.clientWidth/360})`};
+new ResizeObserver(fit).observe(screen);fit();
+/* redare / pauză */
+let t=0,playing=true,last=null;
+const setPlay=p=>{playing=p;screen.classList.toggle("off",!p)};
+$("pz").onclick=e=>{e.stopPropagation();setPlay(false)};
+$("play").onclick=e=>{e.stopPropagation();setPlay(true)};
+screen.onclick=()=>setPlay(!playing);
+function frame(ts){if(last===null)last=ts;const dt=Math.min((ts-last)/1000,.1);last=ts;if(playing){t=(t+dt)%D;render(t)}requestAnimationFrame(frame)}
+render(0);requestAnimationFrame(frame);
+</script>
+</body>
+</html>
