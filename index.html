@@ -48,8 +48,12 @@ h1 em{font-style:normal;color:var(--teal);display:block}
 .pz{position:absolute;top:34px;right:14px;z-index:5;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.5);cursor:pointer;display:grid;place-items:center}
 .screen.off .pz{display:none}
 .toggle{display:none}
-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 clamp(16px,4vw,48px);height:38px;align-items:center;color:var(--muted);font-size:.8rem}
-footer nav{display:flex;gap:16px}
+footer{display:flex;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;padding:8px clamp(16px,4vw,48px);min-height:38px;align-items:center;color:var(--muted);font-size:.78rem;line-height:1.4}
+footer nav{display:flex;gap:6px 16px;flex-wrap:wrap}
+footer nav a{font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:transparent;transition:.15s}
+footer nav a:hover,footer nav a:focus-visible{color:var(--deep);text-decoration-color:currentColor}
+.fl{display:flex;gap:2px 10px;flex-wrap:wrap;align-items:center}
+.fl small{font-size:.72rem;opacity:.9}
 
 /* ===== animated app (360x758 design space, scaled to fit) ===== */
 .app{position:absolute;left:0;top:0;width:360px;height:758px;transform-origin:0 0;overflow:hidden;font-family:var(--font);color:#14201e;line-height:1.3;user-select:none}
@@ -115,6 +119,24 @@ footer nav{display:flex;gap:16px}
 .li div{flex:1}.li b{display:block;font-size:13.5px}.li small{font-size:10.5px;color:#59635f}.li strong{font-size:13px;color:var(--teal);display:block;text-align:right}
 .li .go{display:inline-block;font-size:10px;font-weight:800;color:#fff;background:#2f7d78;border-radius:99px;padding:4px 11px;margin-top:3px}
 .li .del{display:inline-block;width:20px;height:20px;border-radius:50%;background:#c62828;vertical-align:middle;margin-left:5px}
+
+/* ===== documente legale (în pagină) ===== */
+dialog.lg{border:0;padding:0;width:min(780px,calc(100% - 24px));max-height:calc(100dvh - 24px);margin:auto;border-radius:24px;background:linear-gradient(135deg,#F9FBFB 0%,#eaf4f4 60%,#d9f3ea 100%);color:var(--ink);box-shadow:0 40px 90px -30px rgba(10,40,38,.7);overflow:hidden}
+dialog.lg[open]{display:flex;flex-direction:column}
+dialog.lg::backdrop{background:rgba(15,31,30,.55);backdrop-filter:blur(4px)}
+.lg-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 12px 22px;border-bottom:1px solid rgba(27,79,76,.12);background:rgba(255,255,255,.7)}
+.lg-brand{font-weight:800;font-size:1.05rem;color:var(--deep);display:flex;align-items:center;gap:8px}
+.lg-brand i{width:24px;height:24px;border-radius:8px;background:var(--teal);display:grid;place-items:center;color:#fff;font-style:normal;font-size:.85rem}
+.lg-x{width:38px;height:38px;border-radius:50%;border:0;background:#e6efee;color:var(--deep);font:700 1.5rem/1 var(--font);cursor:pointer}
+.lg-x:hover{background:var(--mint)}
+.lg-body{overflow:auto;overscroll-behavior:contain;padding:clamp(20px,4vw,40px);line-height:1.7;font-size:.95rem}
+.lg .lt{font-size:clamp(1.5rem,3.6vw,2.1rem);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-bottom:14px}
+.lg h3{font-size:1.05rem;font-weight:800;color:var(--deep);margin:24px 0 6px}
+.lg p{margin-bottom:12px;overflow-wrap:anywhere}
+.lg a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}.lg a:hover{color:var(--deep)}
+.lg .meta{font-size:.86rem;color:var(--muted);background:var(--mint);border-radius:14px;padding:12px 16px;margin-bottom:20px}
+.lg .ph{background:#ffe9a8;border-radius:4px;padding:0 3px}
+.lg .lg-sw{margin-top:26px;padding-top:14px;border-top:1px solid rgba(27,79,76,.12);font-size:.88rem;color:var(--muted)}
 @media(min-width:861px) and (max-height:760px){.lead{display:none}h1{font-size:clamp(1.9rem,3.6vw,3rem)}.row{margin:16px 0 18px}}
 @media(max-width:860px){
  :root{--ph:clamp(330px,calc(100dvh - 290px),680px)}
@@ -129,6 +151,7 @@ footer nav{display:flex;gap:16px}
  .steps{grid-template-columns:1fr;width:min(360px,100%);text-align:left}.stitle,.note{text-align:left;width:min(360px,100%)}.note{margin-top:10px}
  [data-view=demo] :is(.stitle,.steps,.note),[data-view=install] .stage{display:none}
 }
+@media(max-width:860px){footer{justify-content:center;text-align:center;font-size:.72rem}.fl{justify-content:center}}
 @media(max-width:860px) and (max-height:720px){h1{font-size:1.35rem;margin-bottom:8px}[data-view=install] h1{display:none}}
 </style>
 </head>
@@ -254,22 +277,130 @@ footer nav{display:flex;gap:16px}
   </div>
 </main>
 
-<footer><span><b>BonBuget</b> © <span id="yr">2026</span></span>
-<nav><a href="#" data-legal="privacy">Confidențialitate</a><a href="#" data-legal="terms">Termeni</a><a id="contact" href="#">Contact</a></nav></footer>
+<footer>
+<div class="fl"><span><b>BonBuget</b> © <span id="yr">2026</span></span><small>Aplicație independentă · doar 18+ · informativă, nu constituie consultanță financiară</small></div>
+<nav aria-label="Informații legale"><a href="#confidentialitate">Politica de confidențialitate</a><a href="#termeni">Termeni și condiții</a><a id="delete" href="#">Ștergerea datelor</a><a id="contact" href="#">Contact</a></nav>
+</footer>
+
+<dialog class="lg" id="lg-privacy" aria-labelledby="lg-priv-t">
+<div class="lg-bar"><span class="lg-brand"><i>B</i>BonBuget</span><button type="button" class="lg-x" aria-label="Închide">×</button></div>
+<div class="lg-body">
+<div class="lt" id="lg-priv-t" role="heading" aria-level="1">Politica de confidențialitate</div>
+<div class="meta">Versiunea 1.2 • Data intrării în vigoare: <span class="ph" data-k="dt">[data publicării]</span><br>Operator: <span class="ph" data-k="op">[numele complet al operatorului]</span><br>Contact: <a href="mailto:mosbatran1992@gmail.com">mosbatran1992@gmail.com</a></div>
+<h3>1. Operatorul și domeniul politicii</h3>
+<p>Operatorul BonBuget este <span class="ph" data-k="op">[numele complet al operatorului]</span>, contact: <a href="mailto:mosbatran1992@gmail.com">mosbatran1992@gmail.com</a>. Politica explică prelucrarea datelor în aplicația de gestionare a bugetului personal și familial, destinată persoanelor de minimum 18 ani.</p>
+<h3>2. Date prelucrate</h3>
+<p>Date de cont: identificator, nume de utilizator, data creării, statut de invitat. Autentificarea Google furnizează adresa de e-mail, numele, fotografia de profil, identificatorul Google și informații tehnice privind verificarea identității. Nu este solicitat numărul de telefon. Date de familie: apartenență, rol, invitații și preferințe de notificare.</p>
+<p>Date financiare: venituri, cheltuieli, economii, plăți recurente, magazine, produse, cantități, prețuri, TVA, categorii, solduri, metode de plată și fotografii ale bonurilor. Bonurile pot conține incidental date personale, inclusiv cifre parțiale de card sau identificatori de fidelitate. Aplicația nu solicită numere complete de card sau cont bancar.</p>
+<p>Date tehnice: identificatori de sesiune și dispozitiv pentru notificări, adrese IP și jurnale operaționale, contoare de utilizare și evidențe de ștergere. Sunt prelucrate și sugestiile AI generate, precum și confirmările privind termenii și informările.</p>
+<h3>3. Scopuri și temeiuri juridice</h3>
+<p>Furnizarea contului, sincronizarea, gestionarea bugetului și partajarea familială: executarea contractului (art. 6 alin. 1 lit. b GDPR). Securitatea, prevenirea abuzurilor, limitele de utilizare și păstrarea justificată a istoricului comun: interes legitim (lit. f), sub rezerva necesității și a drepturilor persoanelor. Gestionarea solicitărilor legale: obligație legală (lit. c). Scanarea solicitată de utilizator și notificările opționale: consimțământ (lit. a), cu posibilitatea retragerii pentru prelucrările viitoare. Pentru sfaturile AI automate, temeiul juridic trebuie confirmat înainte de publicare; acceptarea termenilor nu constituie consimțământ pentru această prelucrare.</p>
+<h3>4. Autentificare și caracterul datelor</h3>
+<p>Contul de invitat nu necesită autentificare Google. Pentru invitarea sau alăturarea la o familie sunt necesare autentificarea Google și un nume de utilizator. Fără aceste date funcțiile respective nu sunt disponibile. Notificările și scanarea AI sunt opționale.</p>
+<h3>5. Inteligența artificială</h3>
+<p>Pentru scanare, fotografia integrală a bonului și instrucțiunile de interpretare sunt transmise către Google Gemini. Pentru sfaturi zilnice și lunare sunt utilizate rezumate financiare, inclusiv venituri, cheltuieli, categorii, magazine, produse frecvente, reduceri, facturi recurente și istoricul sugestiilor, după caz. Etichetele introduse liber pot conține date personale. Sfaturile sunt generate automat și nu au o opțiune separată de dezactivare. Evitați includerea datelor inutile sau sensibile. Rezultatele pot fi greșite; sugestiile sunt informative și nu constituie decizii automate cu efect juridic sau similar semnificativ.</p>
+<p>Google prelucrează informațiile conform condițiilor aplicabile serviciului Gemini API și poate păstra temporar date pentru securitate, prevenirea abuzurilor și obligații legale. Detalii: <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">https://ai.google.dev/gemini-api/terms</a>. Utilizatorul poate evita scanările viitoare și introduce manual datele; înainte de prima scanare va fi informat despre transmiterea fotografiei.</p>
+<h3>6. Date comune ale familiei</h3>
+<p>Membrii familiei pot vedea datele financiare comune, fotografiile bonurilor, numele și rolurile membrilor, dar nu adresele lor de e-mail. Notificările pot include autorul, suma și magazinul. Administratorul poate elimina membri, cu ștergerea contului BonBuget al acestora.</p>
+<p>Datele financiare introduse într-o familie și numele de utilizator asociat devin parte din istoricul comun și sunt păstrate până la ștergerea înregistrărilor sau a familiei, inclusiv după plecare ori ștergerea contului. Puteți solicita eliminarea numelui sau a altor date personale din istoricul comun; cererea va fi evaluată potrivit GDPR.</p>
+<h3>7. Destinatari și furnizori</h3>
+<p>Supabase furnizează autentificarea, stocarea și sincronizarea; baza de date principală este găzduită în Irlanda. Google furnizează autentificarea, scanarea prin serviciile Google Play, analiza Gemini și notificările Firebase Cloud Messaging. Pentru notificări sunt prelucrate identificatorul de notificare și conținutul mesajului. Datele comune sunt accesibile membrilor familiei. Datele pot fi comunicate autorităților dacă legea impune acest lucru.</p>
+<h3>8. Transferuri internaționale</h3>
+<p>Baza de date principală este găzduită în Irlanda. Supabase și Google pot prelucra anumite date în alte țări, inclusiv în Statele Unite. Transferurile în afara SEE necesită garanții conforme GDPR, precum decizii de adecvare sau clauze contractuale standard, după caz. Informații despre garanțiile aplicabile pot fi solicitate operatorului prin e-mail.</p>
+<h3>9. Păstrarea și ștergerea datelor</h3>
+<p>Datele individuale sunt păstrate cât timp există contul, cu excepția istoricului comun și a evidențelor justificate. Fotografiile aferente datelor șterse pot fi eliminate prin curățare ulterioară. Conturile de invitat și datele lor sunt șterse automat după 7 zile de la creare, indiferent de activitate, dacă nu sunt convertite înainte de expirare. Înregistrările Google nefinalizate, fără profil și familie, sunt curățate automat după ce depășesc 2 ore. Invitațiile expiră după 10 minute; înregistrările expirate pot rămâne până la ștergerea familiei sau a contului relevant. Evidențele tehnice ale ștergerii invitaților nu au termen automat de eliminare; conform operatorului, identificatorii rămași nu permit identificarea persoanelor.</p>
+<p>Datele financiare sunt stocate în Supabase, nu într-o bază de date financiară locală. Setările, fișierele temporare și alte urme locale pot rămâne pe dispozitiv și pot fi eliminate din setările Android sau prin dezinstalare, sub rezerva eventualelor copii Android. La ștergerea contului, asocierea cu identificatorul de notificări este eliminată din BonBuget; identificatorii de instalare pot rămâne la Firebase conform regulilor Google. Jurnalele tehnice și eventualele copii de siguranță ale furnizorilor sunt supuse perioadelor lor de retenție. Configurația efectivă a copiilor de siguranță și termenele exacte ale jurnalelor trebuie confirmate înainte de publicare.</p>
+<h3>10. Securitate</h3>
+<p>Sunt utilizate conexiuni criptate și restricții de acces pentru separarea familiilor și protejarea fotografiilor. Nicio măsură de securitate nu garantează protecție absolută. Protejați accesul la telefon și cont.</p>
+<h3>11. Drepturile persoanelor</h3>
+<p>În condițiile GDPR, aveți dreptul de acces, rectificare, ștergere, restricționare, portabilitate, opoziție și retragere a consimțământului. Puteți modifica datele disponibile în aplicație, dezactiva notificările și șterge contul. Pentru export sau alte solicitări, scrieți la <a href="mailto:mosbatran1992@gmail.com">mosbatran1992@gmail.com</a>. Identitatea poate fi verificată proporțional. Răspunsul se oferă, de regulă, în maximum o lună, gratuit, cu excepțiile și prelungirile permise de GDPR.</p>
+<h3>12. Reclamații</h3>
+<p>Aveți dreptul să depuneți o plângere la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (<a href="https://www.dataprotection.ro" target="_blank" rel="noopener">www.dataprotection.ro</a>) sau la altă autoritate competentă.</p>
+<h3>13. Actualizări și contact</h3>
+<p>Modificările semnificative vor fi comunicate utilizatorilor. Pentru întrebări sau exercitarea drepturilor: <a href="mailto:mosbatran1992@gmail.com">mosbatran1992@gmail.com</a>.</p>
+<h3>14. Informații despre furnizori</h3>
+<p><a href="https://supabase.com/legal/customer-resources/data-processing-addendum" target="_blank" rel="noopener">https://supabase.com/legal/customer-resources/data-processing-addendum</a></p>
+<p><a href="https://supabase.com/pricing" target="_blank" rel="noopener">https://supabase.com/pricing</a></p>
+<p><a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">https://ai.google.dev/gemini-api/terms</a></p>
+<p><a href="https://firebase.google.com/support/privacy/" target="_blank" rel="noopener">https://firebase.google.com/support/privacy/</a></p>
+<p><a href="https://firebase.google.com/terms/data-processing-terms/" target="_blank" rel="noopener">https://firebase.google.com/terms/data-processing-terms/</a></p>
+<p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a></p>
+<p class="lg-sw">Vezi și: <a href="#termeni">Termeni și condiții</a></p>
+</div>
+</dialog>
+<dialog class="lg" id="lg-terms-d" aria-labelledby="lg-terms-t">
+<div class="lg-bar"><span class="lg-brand"><i>B</i>BonBuget</span><button type="button" class="lg-x" aria-label="Închide">×</button></div>
+<div class="lg-body">
+<div class="lt" id="lg-terms-t" role="heading" aria-level="1">Termeni și condiții de utilizare</div>
+<div class="meta">Versiunea 1.2 • Data intrării în vigoare: <span class="ph" data-k="dt">[data publicării]</span><br>Operator: <span class="ph" data-k="op">[numele complet al operatorului]</span><br>Contact: <a href="mailto:mosbatran1992@gmail.com">mosbatran1992@gmail.com</a></div>
+<h3>1. Dispoziții generale</h3>
+<p>BonBuget este o aplicație mobilă independentă pentru gestionarea bugetului personal și familial. Acești termeni reglementează utilizarea aplicației. Prin acceptarea lor, utilizatorul confirmă că i-a citit și înțeles.</p>
+<h3>2. Eligibilitate</h3>
+<p>Aplicația este destinată exclusiv persoanelor de cel puțin 18 ani. Confirmarea vârstei, acceptarea termenilor și confirmarea citirii politicii de confidențialitate sunt necesare înainte de utilizare. Documentele sunt accesibile prin linkuri la prima utilizare și ulterior în Setări.</p>
+<h3>3. Funcționalități</h3>
+<p>BonBuget permite gestionarea veniturilor, cheltuielilor, economiilor și plăților recurente, scanarea bonurilor, consultarea statisticilor, gestionarea bugetului familial și generarea sugestiilor prin inteligență artificială. Unele funcții necesită internet.</p>
+<h3>4. Gratuitate</h3>
+<div class="meta">Versiunea actuală este gratuită. Opțiunea Pro poate apărea în interfață, dar nu poate fi achiziționată momentan. Se aplică limite de utilizare, inclusiv 10 scanări pe zi și maximum doi membri per familie în versiunea gratuită. Eventualele servicii contra cost vor fi comunicate în prealabil și nu vor genera obligații de plată fără acordul utilizatorului.</div>
+<h3>5. Contul</h3>
+<p>Aplicația permite utilizarea ca invitat sau autentificarea cu Google. Autentificarea Google este necesară pentru invitarea altor persoane sau alăturarea la o familie. Utilizatorul trebuie să protejeze accesul la dispozitiv și cont. Conturile de invitat și datele lor sunt șterse automat după 7 zile de la creare, indiferent de activitate, dacă nu sunt convertite în conturi Google înainte de expirare. Codurile de invitație sunt valabile 10 minute și pot fi utilizate o singură dată.</p>
+<h3>6. Bugetul familial</h3>
+<p>Membrii familiei au acces la istoricul financiar comun, inclusiv fotografiile bonurilor. Administratorul gestionează invitațiile și membrii, poate elimina membri (ceea ce implică ștergerea contului lor BonBuget) și poate transfera rolul de administrator.</p>
+<p>Prin alăturarea la o familie, datele financiare introduse și numele de utilizator asociat devin parte din istoricul comun. Acestea rămân până la ștergerea înregistrărilor sau a familiei, inclusiv după părăsirea familiei ori ștergerea contului individual. Această regulă nu limitează drepturile prevăzute de GDPR.</p>
+<h3>7. Inteligența artificială</h3>
+<p>Google Gemini analizează fotografiile integrale ale bonurilor și rezumate financiare pentru sugestii. Înainte de prima scanare, utilizatorul este informat despre transmiterea fotografiei către Google; poate renunța la scanare și introduce datele manual. Sfaturile financiare sunt generate automat și nu au o opțiune separată de dezactivare. Rezultatele pot conține erori și trebuie verificate.</p>
+<h3>8. Caracter informativ</h3>
+<p>Statisticile și sugestiile nu constituie consultanță financiară, fiscală, contabilă sau de investiții. Utilizatorul răspunde pentru propriile decizii financiare.</p>
+<h3>9. Utilizare responsabilă</h3>
+<p>Sunt interzise frauda, accesul neautorizat la date, conținutul ilegal, exploatarea abuzivă a serviciului și perturbarea funcționării sale. Utilizatorii trebuie să respecte confidențialitatea celorlalți membri.</p>
+<h3>10. Proprietate intelectuală</h3>
+<p>Utilizatorul își păstrează drepturile asupra conținutului introdus. Acesta este prelucrat în scopurile descrise în politica de confidențialitate. Elementele originale BonBuget sunt protejate potrivit legii; componentele terților rămân supuse licențelor proprii.</p>
+<h3>11. Disponibilitate</h3>
+<p>Serviciul depinde de furnizori externi și poate fi întrerupt pentru mentenanță, securitate sau actualizări. Disponibilitatea neîntreruptă nu este garantată. La încetarea definitivă, utilizatorii vor fi informați în prealabil în măsura posibilului și vor putea solicita accesul la date.</p>
+<h3>12. Răspundere</h3>
+<p>În limitele legii, operatorul nu răspunde pentru pierderile rezultate exclusiv din utilizarea necorespunzătoare, informațiile incorecte introduse de utilizator sau deciziile acestuia bazate pe rezultate automate. Nu se exclude răspunderea care nu poate fi exclusă legal.</p>
+<h3>13. Suspendare</h3>
+<p>Accesul poate fi restricționat proporțional în caz de abuz, încălcarea termenilor sau risc de securitate.</p>
+<h3>14. Ștergerea contului</h3>
+<p>Utilizatorul poate efectua sau solicita ștergerea contului. Datele individuale sunt eliminate conform politicii de confidențialitate; istoricul comun rămâne conform secțiunii 6. Cererile de acces, export, rectificare și ștergere pot fi trimise prin e-mail.</p>
+<h3>15. Confidențialitate</h3>
+<p>Politica de confidențialitate descrie separat prelucrarea datelor. Acceptarea termenilor nu reprezintă consimțământ general pentru prelucrarea datelor.</p>
+<h3>16. Modificări</h3>
+<p>Modificările semnificative vor fi comunicate utilizatorilor, iar acceptarea unei versiuni noi va fi solicitată când este necesar.</p>
+<h3>17. Legea aplicabilă</h3>
+<p>Se aplică legislația României și a Uniunii Europene, fără limitarea drepturilor imperative ale utilizatorilor. Litigiile pot fi soluționate amiabil sau prin autoritățile și instanțele competente.</p>
+<h3>18. Contact</h3>
+<p>Pentru întrebări, sesizări și solicitări: <a href="mailto:mosbatran1992@gmail.com">mosbatran1992@gmail.com</a>.</p>
+<p class="lg-sw">Vezi și: <a href="#confidentialitate">Politica de confidențialitate</a></p>
+</div>
+</dialog>
 
 <script>
 /* ===== CONFIG — editează doar aici ===== */
 const CONFIG = {
-  DOWNLOAD_URL: "https://github.com/MOSBATRAN/bonbugetSite/releases/download/v1.0/BonBuget-v1.0.apk",     // linkul către fișierul APK (ex: "bonbuget.apk" din același repo, sau un link GitHub Releases)
-  CONTACT_EMAIL: "",    // emailul de contact
-  PRIVACY_URL: "", TERMS_URL: ""
+  DOWNLOAD_URL: "",     // linkul către fișierul APK (ex: "bonbuget.apk" din același repo, sau un link GitHub Releases)
+  CONTACT_EMAIL: "mosbatran1992@gmail.com",    // emailul de contact
+  OPERATOR: "MosBatran",         // numele complet al operatorului (apare în Termeni și în Politica de confidențialitate)
+  DATA_INTRARII: "7 decembrie 2026"     // data intrării în vigoare / a publicării (ex: "1 ianuarie 2027")
 };
 document.querySelectorAll("[data-store]").forEach(b=>{
   if(CONFIG.DOWNLOAD_URL){b.href=CONFIG.DOWNLOAD_URL;b.setAttribute("download","")}
   else b.addEventListener("click",e=>e.preventDefault());
 });
 const c=document.getElementById("contact");CONFIG.CONTACT_EMAIL?c.href="mailto:"+CONFIG.CONTACT_EMAIL:c.style.display="none";
-document.querySelectorAll("[data-legal]").forEach(a=>{const u=a.dataset.legal==="privacy"?CONFIG.PRIVACY_URL:CONFIG.TERMS_URL;u?a.href=u:a.style.display="none"});
+const dl=document.getElementById("delete");CONFIG.CONTACT_EMAIL?dl.href="mailto:"+CONFIG.CONTACT_EMAIL+"?subject="+encodeURIComponent("Solicitare ștergere date – BonBuget")+"&body="+encodeURIComponent("Doresc ștergerea contului și a datelor asociate. Adresa de e-mail a contului: "):dl.style.display="none";
+/* documente legale: se deschid în pagină; linkuri directe: index.html#confidentialitate și index.html#termeni */
+document.querySelectorAll("[data-k]").forEach(e=>{const v=e.dataset.k==="op"?CONFIG.OPERATOR:CONFIG.DATA_INTRARII;if(v){e.textContent=v;e.classList.remove("ph")}});
+const LG={confidentialitate:document.getElementById("lg-privacy"),termeni:document.getElementById("lg-terms-d")};
+const setHash=h=>{try{history.replaceState(null,"",h?"#"+h:location.pathname+location.search)}catch(_){}};
+function openLegal(k){for(const x in LG)if(x!==k&&LG[x].open)LG[x].close();
+  const d=LG[k];if(d&&!d.open){d.showModal();d.querySelector(".lg-body").scrollTop=0}setHash(k)}
+for(const k in LG){const d=LG[k];
+  d.addEventListener("close",()=>{if(![...Object.values(LG)].some(x=>x.open))setHash("")});
+  d.addEventListener("click",e=>{if(e.target===d)d.close()});
+  d.querySelector(".lg-x").addEventListener("click",()=>d.close())}
+document.querySelectorAll('a[href="#confidentialitate"],a[href="#termeni"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();openLegal(a.getAttribute("href").slice(1))}));
+addEventListener("hashchange",()=>{const k=location.hash.slice(1);if(LG[k])openLegal(k)});
+if(LG[location.hash.slice(1)])openLegal(location.hash.slice(1));
 document.getElementById("yr").textContent=new Date().getFullYear();
 const setView=v=>{document.body.dataset.view=v;tDemo.classList.toggle("on",v==="demo");tIns.classList.toggle("on",v==="install")};
 tDemo.onclick=()=>setView("demo");tIns.onclick=()=>setView("install");
